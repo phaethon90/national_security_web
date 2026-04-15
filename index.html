@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国海外利益安全科普</title>
+    <style>
+        /* ================= 基础变量与重置 ================= */
+        :root {
+            --primary-blue: #003366;
+            --light-blue: #0066cc;
+            --accent-blue: #00a8ff;
+            --bg-color: #f4f7f6;
+            --text-main: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 51, 102, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ================= 动画类 ================= */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= 导航栏 ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 51, 102, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--accent-blue);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-blue);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* ================= 通用区块样式 ================= */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 800;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-blue);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ================= 首页 Hero ================= */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0, 30, 60, 0.85), rgba(0, 51, 102, 0.95)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+            max-width: 100%;
+            position: relative;
+        }
+        #hero h1 {
+            font-size: 56px;
+            margin-bottom: 25px;
+            letter-spacing: 4px;
+            font-weight: 900;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        #hero p {
+            font-size: 22px;
+            max-width: 800px;
+            color: #e0f2fe;
+            line-height: 1.8;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* ================= 海外利益卡片 ================= */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,168,255,0.05), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover {
+            transform: translateY(-15px);
+            border-bottom: 5px solid var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(0, 51, 102, 0.15);
+        }
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: #eef2f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: var(--primary-blue);
+            transition: var(--transition);
+        }
+        .card:hover .card-icon {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+        .card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* ================= 分布情况 ================= */
+        .distribution-container {
+            display: flex;
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            align-items: flex-start;
+        }
+        .dist-controls {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .dist-btn {
+            padding: 15px 20px;
+            border: 2px solid #eef2f6;
+            background: transparent;
+            color: var(--text-main);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-size: 16px;
+            font-weight: bold;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dist-btn::after {
+            content: '→';
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: var(--transition);
+        }
+        .dist-btn:hover, .dist-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        .dist-btn:hover::after, .dist-btn.active::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .dist-content {
+            flex: 2;
+        }
+        .dist-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+        th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: 600;
+        }
+        tr:nth-child(even) { background-color: #f8fafd; }
+        tr:hover { background-color: #eef2f6; }
+        td { border-bottom: 1px solid #eee; }
+
+        /* ================= 风险滑块 ================= */
+        .risk-container {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .slider-wrapper {
+            margin: 40px 0;
+            position: relative;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 80%;
+            height: 8px;
+            background: #eef2f6;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 168, 255, 0.5);
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            margin: 15px auto 0;
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .risk-display {
+            margin-top: 30px;
+            padding: 30px;
+            background: #f8fafd;
+            border-left: 6px solid var(--accent-blue);
+            border-radius: 8px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            transition: var(--transition);
+        }
+        .risk-display h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ================= 安全措施 (折叠面板) ================= */
+        .accordion {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #eee;
+        }
+        .accordion-item:last-child { border-bottom: none; }
+        .accordion-header {
+            padding: 25px 30px;
+            cursor: pointer;
+            background: var(--white);
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .accordion-header:hover {
+            background: #f8fafd;
+            color: var(--light-blue);
+        }
+        .accordion-header span.icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.active .accordion-header span.icon {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #fafafa;
+        }
+        .accordion-content-inner {
+            padding: 0 30px 30px;
+        }
+        .accordion-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .accordion-content ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .accordion-content ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 24px;
+            line-height: 1;
+            top: -2px;
+        }
+
+        /* ================= 案例分析 (时间轴) ================= */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #eef2f6;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+        .timeline-item {
+            padding: 20px 50px;
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item.left { left: 0; }
+        .timeline-item.right { left: 50%; }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            right: -12px;
+            background-color: var(--white);
+            border: 5px solid var(--accent-blue);
+            top: 40px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 0 4px rgba(0, 168, 255, 0.2);
+        }
+        .timeline-item.right::after { left: -12px; }
+        .timeline-content {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 51, 102, 0.15);
+        }
+        .timeline-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .timeline-text {
+            padding: 25px;
+        }
+        .timeline-text h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .timeline-details {
+            display: none;
+            margin-top: 15px;
+            font-size: 15px;
+            color: var(--text-light);
+            border-top: 1px dashed #ddd;
+            padding-top: 15px;
+            line-height: 1.7;
+        }
+
+        /* ================= 数据图表 ================= */
+        .charts-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .chart-box {
+            flex: 1;
+            min-width: 320px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        canvas {
+            max-width: 100%;
+            height: 300px;
+            margin-top: 30px;
+        }
+
+        /* ================= 举报方式 ================= */
+        .report-box {
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.9), rgba(0, 30, 60, 0.95)), url('https://images.unsplash.com/photo-1510511459019-5d019796628b?q=80&w=2000&auto=format&fit=crop') center/cover;
+            background-blend-mode: multiply;
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .report-img-placeholder {
+            width: 280px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: #e63946;
+            color: white;
+            font-size: 48px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            letter-spacing: 8px;
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .report-box h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        .report-box p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #e0f2fe;
+        }
+
+        /* ================= 页脚 ================= */
+        footer {
+            background: #001a33;
+            color: #8898aa;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+        footer p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        /* ================= 息息相关 (日常互动) ================= */
+        .daily-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .daily-item {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            height: 250px;
+            transition: var(--transition);
+        }
+        .daily-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 51, 102, 0.2);
+        }
+        .daily-front {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8fafd, #eef2f6);
+            transition: var(--transition);
+            z-index: 2;
+        }
+        .daily-item:hover .daily-front {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .daily-front span { font-size: 60px; margin-bottom: 15px; }
+        .daily-front h3 { color: var(--primary-blue); font-size: 22px; }
+        .daily-front p { color: var(--accent-blue); font-size: 14px; margin-top: 10px; font-weight: bold; }
+        .daily-back {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 30px;
+            background: var(--primary-blue);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+        .daily-item:hover .daily-back {
+            opacity: 1;
+            z-index: 3;
+        }
+        .daily-back h4 { color: var(--accent-blue); margin-bottom: 10px; font-size: 20px; }
+        .daily-back p { font-size: 15px; line-height: 1.6; }
+
+        /* ================= 安全冷知识 (3D翻转卡片) ================= */
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            perspective: 1000px;
+        }
+        .flip-card {
+            background-color: transparent;
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+        .flip-card-front {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid #eef2f6;
+        }
+        .flip-card-front h3 { font-size: 20px; line-height: 1.5; }
+        .flip-card-front .icon-question { font-size: 40px; color: var(--accent-blue); margin-bottom: 20px; }
+        .flip-card-back {
+            background: linear-gradient(135deg, #0066cc, #003366);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .flip-card-back p { font-size: 16px; line-height: 1.6; text-align: left; }
+        .flip-card-back .icon-answer { font-size: 30px; margin-bottom: 15px; color: #4ade80; }
+
+        /* ================= 响应式 ================= */
+        @media screen and (max-width: 900px) {
+            .distribution-container { flex-direction: column; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item.left::after, .timeline-item.right::after { left: 19px; }
+        }
+        @media screen and (max-width: 768px) {
+            .nav-links { display: none; } /* 移动端简易处理，隐藏导航 */
+            #hero h1 { font-size: 40px; }
+            .section-title { font-size: 28px; }
+            .charts-container { flex-direction: column; }
+            .slider-labels { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Header导航栏 -->
+    <header id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                海外利益安全科普
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#definition">海外利益</a></li>
+                <li><a href="#distribution">分布情况</a></li>
+                <li><a href="#daily-life">息息相关</a></li>
+                <li><a href="#risks">风险分析</a></li>
+                <li><a href="#measures">安全措施</a></li>
+                <li><a href="#cases">案例分析</a></li>
+                <li><a href="#cold-facts">安全冷知识</a></li>
+                <li><a href="#data">数据趋势</a></li>
+                <li><a href="#report">举报方式</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 2. 首页（Hero区域） -->
+    <section id="hero">
+        <div class="fade-in">
+            <h1>护航海外利益 筑牢安全屏障</h1>
+            <p>随着中国走向世界，海外利益安全已成为总体国家安全的重要组成部分，关乎国家利益安危以及民族未来。</p>
+        </div>
+    </section>
+
+    <!-- 3. 什么是海外利益 -->
+    <section id="definition" class="fade-in">
+        <h2 class="section-title">什么是海外利益？</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 18px;">海外利益即“境外的国家利益”，属于一个国家利益的组成部分和自然延伸。主要体现在以下四个方面：</p>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>人身利益</h3>
+                <p>海外公民、侨民的人身及财产安全。每个走出海外的公民都是日益向海外拓展的中国国家利益的承载体。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏢</div>
+                <h3>资产利益</h3>
+                <p>驻外机构及驻外企业的人员及财产安全，对中资企业、中资部门的合法权益及投资资产安全的保护。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>海外市场拓展利益</h3>
+                <p>保持和捍卫有利于国家利益的正面国家形象，全面参与地区和国际规则的制定，提升国际影响力。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚢</div>
+                <h3>重要物资与运输安全</h3>
+                <p>用于国计民生和经济发展的战略物资及资源（如油气、矿产）的安全，以及保障相关海陆物流通道的畅通。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 中国海外利益分布 -->
+    <section id="distribution" class="fade-in">
+        <h2 class="section-title">中国海外利益分布态势与深度耦合</h2>
+        <div class="distribution-container">
+            <div class="dist-controls" id="dist-buttons">
+                <button class="dist-btn active" data-target="asia">亚洲地区 (双循环与“一带一路”核心)</button>
+                <button class="dist-btn" data-target="africa">非洲地区 (全方位多元合作基地)</button>
+                <button class="dist-btn" data-target="europe">欧洲及美洲地区 (技术合作与战略大宗)</button>
+            </div>
+            <div class="dist-content">
+                <img id="dist-img" src="https://images.unsplash.com/photo-1589519160732-57fc498494f8?q=80&w=2070&auto=format&fit=crop" alt="World Map" class="dist-image" referrerpolicy="no-referrer">
+                <h3 id="dist-title" style="color: var(--primary-blue); font-size: 24px;">亚洲地区 (双循环与“一带一路”核心)</h3>
+                <p id="dist-desc" style="margin-top: 15px; color: var(--text-light); line-height: 1.8;">作为地理相邻和命运共同体，亚洲是我国海外利益集中度最高、供应链依赖性最强、经贸耦合度最深的区域。我国在此不仅深化了区域产业循环，更建设了多条关键战略通道和重大合作平台。</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>关键领域</th>
+                            <th>代表性项目/合作区</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dist-table-body">
+                        <tr><td>战略通道安全</td><td>中缅油气管道（开辟西南陆路能源进口）、中亚油气管道、马六甲海峡航运安全。</td></tr>
+                        <tr><td>标志性基建项目</td><td>中巴经济走廊瓜达尔港及相关支柱项目、斯里兰卡汉班托塔港、雅万高铁（东南亚首条）。</td></tr>
+                        <tr><td>产业合作与科技</td><td>中泰罗勇工业园、中马钦州/马中关丹“两国双园”；高端制造业在东亚的供应链布局。</td></tr>
+                        <tr><td>数字丝绸之路</td><td>与东盟国家的5G网络建设、数据中心合作及跨境电商平台建设。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.5 息息相关：你身边的海外利益 -->
+    <section id="daily-life" class="fade-in">
+        <h2 class="section-title">息息相关：你身边的海外利益</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 18px;">我们的日常生活，其实无时无刻不在依赖着国家海外利益的安全保障。试着将鼠标悬停在下方物品上：</p>
+        <div class="daily-grid">
+            <div class="daily-item">
+                <div class="daily-front">
+                    <span>📱</span>
+                    <h3>智能手机</h3>
+                    <p>悬停揭秘背后关联 &rarr;</p>
+                </div>
+                <div class="daily-back">
+                    <h4>关键矿产供应链</h4>
+                    <p>手机电池中的钴、锂等关键矿产大量依赖海外进口（如非洲刚果金的钴矿）。海外矿产供应链的安全，直接决定了我们能否用上高性价比的电子产品。</p>
+                </div>
+            </div>
+            <div class="daily-item">
+                <div class="daily-front">
+                    <span>🥩</span>
+                    <h3>餐桌上的肉类</h3>
+                    <p>悬停揭秘背后关联 &rarr;</p>
+                </div>
+                <div class="daily-back">
+                    <h4>海外农业与粮安</h4>
+                    <p>国内生猪和家禽养殖高度依赖进口大豆作为饲料（如拉美大豆）。海外农业供应链和海运通道的安全，直接关系到我们“菜篮子”的丰富与价格稳定。</p>
+                </div>
+            </div>
+            <div class="daily-item">
+                <div class="daily-front">
+                    <span>🚗</span>
+                    <h3>汽车出行</h3>
+                    <p>悬停揭秘背后关联 &rarr;</p>
+                </div>
+                <div class="daily-back">
+                    <h4>能源生命线</h4>
+                    <p>中国原油对外依存度超70%。中东局势的稳定以及海上能源通道（如马六甲海峡、中缅油气管道）的畅通，直接影响着国内的油价和我们的出行成本。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 面临的主要安全风险 -->
+    <section id="risks" class="fade-in">
+        <h2 class="section-title">面临的主要安全威胁与挑战</h2>
+        <div class="risk-container">
+            <p style="font-size: 18px; color: var(--text-light);">拖动滑块查看我国海外利益面临的五大核心风险：</p>
+            <div class="slider-wrapper">
+                <input type="range" id="riskSlider" min="1" max="5" value="1" step="1">
+                <div class="slider-labels">
+                    <span>风险 1</span>
+                    <span>风险 2</span>
+                    <span>风险 3</span>
+                    <span>风险 4</span>
+                    <span>风险 5</span>
+                </div>
+            </div>
+            <div class="risk-display" id="riskDisplay">
+                <h3><span style="font-size: 30px;">⚠️</span> 1. 地区冲突和外部政局动荡</h3>
+                <p style="font-size: 16px; color: var(--text-light); line-height: 1.8;">部分国家国族建构有待完善，国内政治动荡、族群冲突此起彼伏，对我国在相关地区的投资安全、资产安全及驻外机构和人员的生命财产安全带来巨大挑战。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 安全保障措施 -->
+    <section id="measures" class="fade-in">
+        <h2 class="section-title">维护海外利益安全的途径与方法</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>一、 健全体制机制</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                        <p style="margin: 20px 0; color: var(--text-light);">为有效应对海外风险，我国正不断完善维护海外利益安全的体制机制：</p>
+                        <ul>
+                            <li><strong>增强针对海外利益风险的监测、评估、预警、沟通及处置能力。</strong></li>
+                            <li><strong>加强对于海外机构和人员的安全保护力量。</strong></li>
+                            <li><strong>组织社会力量广泛参与维护海外利益的综合性安全网。</strong></li>
+                            <li><strong>加强海外安全文明出行的宣传教育。</strong></li>
+                            <li><strong>加强维护海外利益安全和保密的宣传教育培训。</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>二、 加强国际合作</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                        <p style="margin-top: 20px; line-height: 1.8; color: var(--text-light);">针对国际恐怖主义和极端主义活动，为捍卫海外利益安全，需要同大国、地区性重要国家建立常态化反恐合作机制。依托上海合作组织等平台推进国际反恐合作，同时加强国际执法合作，共同打击跨国犯罪，保护海外公民和中资机构的利益安全。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>三、 强化海外非战争军事行动</span>
+                    <span class="icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-content-inner">
+                        <p style="margin-top: 20px; line-height: 1.8; color: var(--text-light);">中国人民解放军积极发展非战争军事行动能力，包括反恐行动、参与联合国维和、非战斗性疏散撤离（撤侨）、国际人道主义救援及反海盗行动等。如海军亚丁湾护航、和平方舟号医院船医疗救援等，有力保卫了海外运输通道和公民安全。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 典型案例分析 -->
+    <section id="cases" class="fade-in">
+        <h2 class="section-title">实战演练：典型案例分析</h2>
+        <p style="text-align: center; margin-bottom: 50px; color: var(--text-light);">点击卡片查看国家行动详情</p>
+        <div class="timeline">
+            <!-- 案例 1 -->
+            <div class="timeline-item left">
+                <div class="timeline-content" onclick="toggleDetails(this)">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jiangkai_II_(Type_054A)_Class_Frigate.JPG" alt="亚丁湾护航资料图" class="timeline-img" referrerpolicy="no-referrer">
+                    <div class="timeline-text">
+                        <h3>2008年起 - 亚丁湾护航</h3>
+                        <p>中国海军参与亚丁湾多国联合反海盗行动，保卫海上战略通道。</p>
+                        <div class="timeline-details">
+                            自2008年至2020年，解放军派遣35批次护航编队前往北印度洋至亚丁湾水域进行护航，共护送中外船舶6000余艘次，解救、接护遇险船舶70余艘，有力保卫了海上运输通道安全。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 案例 2 -->
+            <div class="timeline-item right">
+                <div class="timeline-content" onclick="toggleDetails(this)">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/People%27s_Liberation_Army_(Navy)_frigate_PLA(N)_Yueyang_(FF_575)_steams_in_formation_with_42_other_ships_and_submarines_during_Rim_of_the_Pacific_(RIMPAC)_Exercise_2014.jpg" alt="利比亚撤侨相关保障行动资料图" class="timeline-img" referrerpolicy="no-referrer">
+                    <div class="timeline-text">
+                        <h3>2011年 - 利比亚撤侨</h3>
+                        <p>利比亚爆发内战，中国政府迅速组织海空联动大规模撤侨。</p>
+                        <div class="timeline-details">
+                            内战爆发后，我国政府当即派遣空军运输机和海军舰队前往利比亚，并在第一时间租借民用舰船及民航飞机协助，成功撤离3.5万余名中国公民，展现了强大的快速反应能力。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 案例 3 -->
+            <div class="timeline-item left">
+                <div class="timeline-content" onclick="toggleDetails(this)">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chinese%20People%27s%20Liberation%20Army-Navy%20Jiangkai-class%20frigate%20Linyi%20(FFG%20547).jpg" alt="也门撤侨临沂舰资料图" class="timeline-img" referrerpolicy="no-referrer">
+                    <div class="timeline-text">
+                        <h3>2015年 - 也门撤侨</h3>
+                        <p>也门安全局势严重恶化，中国海军直接靠泊交战区撤侨。</p>
+                        <div class="timeline-details">
+                            中国海军护航编队赴也门亚丁湾海域，首次直接靠泊交战区域港口，成功撤离621名中国公民和279名外国公民，彰显了大国担当与保护海外公民的决心。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7.5 安全冷知识 -->
+    <section id="cold-facts" class="fade-in">
+        <h2 class="section-title">安全冷知识：那些常被忽略的真相</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 18px;">悬停翻转卡片，消除认知盲区</p>
+        <div class="flip-grid">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon-question">❓</div>
+                        <h3>出国旅游遇到危险，只能靠自己或当地警察？</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon-answer">💡</div>
+                        <p><strong>错！</strong>你可以随时拨打外交部全球领事保护与服务应急热线 <strong>12308</strong>。无论身处世界哪个角落，祖国和使领馆都是你最坚强的后盾，为你提供领事保护与协助。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon-question">❓</div>
+                        <h3>跨国电信诈骗，只是一般的治安案件？</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon-answer">💡</div>
+                        <p><strong>不完全是！</strong>它不仅侵害公民财产，更严重损害国家形象和海外利益。中国正积极通过国际执法合作，跨国重拳打击此类新型网络犯罪，这同样是维护海外利益安全的重要一环。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon-question">❓</div>
+                        <h3>保护海外利益，只是国家和军队的事？</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="icon-answer">💡</div>
+                        <p><strong>错！</strong>每个出国的公民、每家出海的企业，都是国家利益的承载体。遵守当地法律、尊重当地风俗、不泄露国家秘密、安全文明出行，就是普通人对保护海外利益最大的贡献！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 数据与趋势分析 -->
+    <section id="data" class="fade-in">
+        <h2 class="section-title">数据看安全：规模庞大与高度依赖</h2>
+        <div class="charts-container">
+            <div class="chart-box">
+                <h3 style="color: var(--primary-blue); font-size: 20px; margin-bottom: 5px;">战略矿产资源进口依存度 (2022年估算)</h3>
+                <p style="font-size: 14px; color: var(--text-light);">我国多种关键矿产对海外市场高度依赖</p>
+                <canvas id="barChart" width="400" height="300"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3 style="color: var(--primary-blue); font-size: 20px; margin-bottom: 5px;">对外直接投资存量增长趋势</h3>
+                <p style="font-size: 14px; color: var(--text-light);">单位：万亿美元 (2004 vs 2022存量)</p>
+                <canvas id="lineChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+        <div style="margin-top: 30px; overflow-x: auto; background: var(--white); padding: 20px; border-radius: 16px; box-shadow: var(--shadow);">
+            <h3 style="color: var(--primary-blue); margin-bottom: 20px; text-align: center;">其他关键数据概览 (截至2022年底)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>数据指标</th>
+                        <th>参考年份</th>
+                        <th>数值</th>
+                        <th>权威说明/来源</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>中国公民出境旅游人次</td><td>2019年 (疫前峰值)</td><td>1.55 亿人次</td><td>大规模海外公民的领事保护任务艰巨</td></tr>
+                    <tr><td>境外中资企业数量</td><td>2022年底</td><td>约 4.6 万家</td><td>分布于全球 190 个国家和地区 (来源：商务部)</td></tr>
+                    <tr><td>对外直接投资存量 (Total Stock)</td><td>2022年底</td><td>2.8 万亿美元</td><td>我国位列全球对外直接投资存量前三 (来源：商务部)</td></tr>
+                    <tr><td>境外中资机构中外员工总数</td><td>2022年底</td><td>近 410 万人</td><td>其中外籍员工近250万人 (来源：商务部)</td></tr>
+                    <tr><td>大豆进口依存度</td><td>近年均值</td><td>&gt; 85%</td><td>农产品海外供应链安全关乎国计民生</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 9. 举报方式 -->
+    <section id="report" class="fade-in">
+        <div class="report-box">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem%20of%20the%20People%27s%20Republic%20of%20China.svg" alt="国家安全举报相关官方标识" style="width: auto; height: 100px; margin-bottom: 20px; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.2));">
+            <h2>国家安全机关受理公民和组织举报电话</h2>
+            <p>如果您发现任何危害国家安全（包括危害我国海外利益安全）的可疑线索，请立即拨打 <strong>12339</strong> 进行举报。</p>
+            <p style="font-size: 15px; margin-top: 25px; opacity: 0.8; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; display: inline-block;">
+                国家安全一切为了人民、一切依靠人民。维护国家安全是每个公民的法定义务。
+            </p>
+        </div>
+    </section>
+
+    <!-- 10. Footer页脚 -->
+    <footer>
+        <p>数据与资料来源：商务部《2022年度中国对外直接投资统计公报》、国家统计局及相关政府公开信息</p>
+        <p>图片来源：新华社公开报道（文字资料）、Wikimedia Commons开放图片（案例配图）</p>
+        <p style="margin-top: 15px; font-size: 12px; opacity: 0.6;">&copy; 2026 中国海外利益安全科普网页. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ================= JavaScript 交互逻辑 ================= -->
+    <script>
+        // 1. 滚动动画 (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // 动画只执行一次
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 导航栏背景变化
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '10px 0';
+                header.style.backgroundColor = 'rgba(0, 51, 102, 0.98)';
+            } else {
+                header.style.padding = '15px 0';
+                header.style.backgroundColor = 'rgba(0, 51, 102, 0.95)';
+            }
+        });
+
+        // 2. 地区按钮切换内容
+        const distData = {
+            asia: {
+                title: '亚洲地区 (双循环与“一带一路”核心)',
+                desc: '作为地理相邻和命运共同体，亚洲是我国海外利益集中度最高、供应链依赖性最强、经贸耦合度最深的区域。我国在此不仅深化了区域产业循环，更建设了多条关键战略通道和重大合作平台。',
+                table: `<tr><td>战略通道安全</td><td>中缅油气管道（开辟西南陆路能源进口）、中亚油气管道、马六甲海峡航运安全。</td></tr>
+                        <tr><td>标志性基建项目</td><td>中巴经济走廊瓜达尔港及相关支柱项目、斯里兰卡汉班托塔港、雅万高铁（东南亚首条）。</td></tr>
+                        <tr><td>产业合作与科技</td><td>中泰罗勇工业园、中马钦州/马中关丹“两国双园”；高端制造业在东亚的供应链布局。</td></tr>
+                        <tr><td>数字丝绸之路</td><td>与东盟国家的5G网络建设、数据中心合作及跨境电商平台建设。</td></tr>`
+            },
+            africa: {
+                title: '非洲地区 (全方位多元合作基地)',
+                desc: '非洲是我国海外资源保障、工程承包、制造合作和公共卫生合作的重要区域。中非合作不断由传统工程建设向产业链协同、数字经济和绿色发展拓展。',
+                table: `<tr><td>基础设施互联互通</td><td>蒙内铁路、亚吉铁路、港口及电力基础设施建设，提升区域物流与能源保障能力。</td></tr>
+                        <tr><td>资源与产能合作</td><td>铜矿、钴矿等关键矿产开发合作，服务新能源与高端制造原材料安全。</td></tr>
+                        <tr><td>园区与产业链协同</td><td>多国经贸合作区与产业园建设，推动本地制造、加工与供应链稳定。</td></tr>
+                        <tr><td>公共安全与卫生协作</td><td>公共卫生援助、人员培训和应急响应合作，增强企业与公民海外安全韧性。</td></tr>`
+            },
+            europe: {
+                title: '欧洲及美洲地区 (技术合作与战略大宗)',
+                desc: '欧洲及美洲是我国高端制造、技术合作、金融服务和大宗商品保障的重要外部支点，对产业升级和粮食能源安全具有战略意义。',
+                table: `<tr><td>技术与制造合作</td><td>装备制造、绿色技术和供应链协同，强化产业升级所需国际合作网络。</td></tr>
+                        <tr><td>港航与物流枢纽</td><td>欧洲港口和物流通道合作，提升中欧贸易通行效率与稳定性。</td></tr>
+                        <tr><td>战略大宗商品保障</td><td>拉美地区大豆、铁矿石、原油等进口合作，是粮食与工业体系的重要外部来源。</td></tr>
+                        <tr><td>金融与法律合规环境</td><td>跨境并购、数据与合规规则复杂，对企业风控和法律能力提出更高要求。</td></tr>`
+            }
+        };
+
+        const distBtns = document.querySelectorAll('.dist-btn');
+        const distTitle = document.getElementById('dist-title');
+        const distDesc = document.getElementById('dist-desc');
+        const distTableBody = document.getElementById('dist-table-body');
+
+        distBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                distBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const target = btn.getAttribute('data-target');
+                
+                // 简单的淡入淡出效果
+                distTitle.style.opacity = 0;
+                distDesc.style.opacity = 0;
+                distTableBody.style.opacity = 0;
+                
+                setTimeout(() => {
+                    distTitle.textContent = distData[target].title;
+                    distDesc.textContent = distData[target].desc;
+                    distTableBody.innerHTML = distData[target].table;
+                    
+                    distTitle.style.opacity = 1;
+                    distDesc.style.opacity = 1;
+                    distTableBody.style.opacity = 1;
+                }, 200);
+            });
+        });
+
+        // 3. 风险滑块动态显示文本
+        const risksData = [
+            { title: "⚠️ 1. 地区冲突和外部政局动荡", text: "部分国家国族建构有待完善，国内政治动荡、族群冲突此起彼伏，对我国在相关地区的投资安全、资产安全及驻外机构和人员的生命财产安全带来巨大挑战。" },
+            { title: "⚠️ 2. 国际恐怖主义活动多发", text: "“伊斯兰国”、“基地”组织等恐怖势力在部分地区蔓延，针对中国海外机构、人员和基础设施的恐怖威胁日益增加，成为长期挑战。" },
+            { title: "⚠️ 3. 重大自然灾害及全球性气候变化", text: "地震、海啸等突发灾害严重威胁海外公民生命财产安全。同时，海平面上升等气候变化对我国在海外建设的港口等基础设施造成长期负面冲击。" },
+            { title: "⚠️ 4. 重大新发突发传染病、动植物疫情", text: "如新冠肺炎疫情、埃博拉疫情等非传统安全挑战，不仅直接威胁海外人员健康，还可能引发所在国社会动荡、政治剧变等“黑天鹅”事件。" },
+            { title: "⚠️ 5. 跨国法律挑战与单边制裁风险", text: "中资企业在“走出去”过程中，面临驻在国法律环境复杂、第三方单边制裁或出口管制政策、数据安全监管以及恶意诉讼等日益严重的法律与合规风险。" }
+        ];
+
+        const riskSlider = document.getElementById('riskSlider');
+        const riskDisplay = document.getElementById('riskDisplay');
+
+        riskSlider.addEventListener('input', (e) => {
+            const index = parseInt(e.target.value) - 1;
+            riskDisplay.innerHTML = `<h3>${risksData[index].title}</h3><p style="font-size: 16px; color: var(--text-light); line-height: 1.8;">${risksData[index].text}</p>`;
+        });
+
+        // 4. 折叠面板展开/收起
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            const content = element.nextElementSibling;
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                item.classList.remove('active');
+            } else {
+                // 关闭其他
+                document.querySelectorAll('.accordion-content').forEach(el => el.style.maxHeight = null);
+                document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+                
+                content.style.maxHeight = content.scrollHeight + "px";
+                item.classList.add('active');
+            }
+        }
+
+        // 默认展开第一个面板
+        window.addEventListener('DOMContentLoaded', () => {
+            const firstAccordion = document.querySelector('.accordion-header');
+            if(firstAccordion) toggleAccordion(firstAccordion);
+        });
+
+        // 5. 时间轴点击展开
+        function toggleDetails(element) {
+            const details = element.querySelector('.timeline-details');
+            if (details.style.display === 'block') {
+                details.style.display = 'none';
+            } else {
+                details.style.display = 'block';
+            }
+        }
+
+        // 6. 原生 Canvas 绘制图表
+        window.addEventListener('load', () => {
+            // 延迟绘制以确保字体加载和容器尺寸正确
+            setTimeout(() => {
+                drawBarChart();
+                drawLineChart();
+            }, 500);
+        });
+
+        function drawBarChart() {
+            const canvas = document.getElementById('barChart');
+            if(!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+            
+            // 处理高分屏模糊问题
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            
+            const width = rect.width;
+            const height = rect.height;
+            
+            // 数据
+            const data = [
+                { label: '铁矿石', value: 82, color: '#00a8ff' },
+                { label: '铜精矿', value: 75, color: '#0077cc' },
+                { label: '镍矿', value: 86, color: '#003366' },
+                { label: '大豆', value: 85, color: '#1f5a9d' }
+            ];
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            const padding = 40;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+            
+            // 画坐标轴
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 画柱子
+            const barWidth = Math.min(65, chartWidth / 7);
+            const gap = (chartWidth - (barWidth * data.length)) / (data.length + 1);
+            let startX = padding + gap;
+
+            data.forEach(item => {
+                const barHeight = (item.value / 100) * chartHeight;
+                const y = height - padding - barHeight;
+                
+                // 柱子渐变
+                const gradient = ctx.createLinearGradient(0, y, 0, height - padding);
+                gradient.addColorStop(0, item.color);
+                gradient.addColorStop(1, item.color + '80'); // 加点透明度
+                
+                ctx.fillStyle = gradient;
+                // 圆角柱子
+                ctx.beginPath();
+                ctx.moveTo(startX, height - padding);
+                ctx.lineTo(startX, y + 5);
+                ctx.quadraticCurveTo(startX, y, startX + 5, y);
+                ctx.lineTo(startX + barWidth - 5, y);
+                ctx.quadraticCurveTo(startX + barWidth, y, startX + barWidth, y + 5);
+                ctx.lineTo(startX + barWidth, height - padding);
+                ctx.fill();
+                
+                // 文字标签
+                ctx.fillStyle = '#333';
+                ctx.font = 'bold 14px "Microsoft YaHei"';
+                ctx.textAlign = 'center';
+                ctx.fillText(item.label, startX + barWidth/2, height - padding + 20);
+                
+                // 数值
+                ctx.fillStyle = item.color;
+                ctx.font = 'bold 18px Arial';
+                ctx.fillText(item.value + '%', startX + barWidth/2, y - 10);
+                
+                startX += barWidth + gap;
+            });
+        }
+
+        function drawLineChart() {
+            const canvas = document.getElementById('lineChart');
+            if(!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext('2d');
+            
+            // 处理高分屏
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            
+            const width = rect.width;
+            const height = rect.height;
+            
+            // 数据 (2004: 0.05, 2022: 2.8) 单位：万亿美元
+            const data = [
+                { xLabel: '2004年', value: 0.05 },
+                { xLabel: '2022年', value: 2.8 }
+            ];
+            const maxVal = 3; // Y轴最大值
+            
+            const padding = 40;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+
+            ctx.clearRect(0, 0, width, height);
+            
+            // 画坐标轴
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 计算坐标
+            const points = data.map((item, index) => {
+                const x = padding + (chartWidth / 3) * (index + 1);
+                const y = height - padding - (item.value / maxVal) * chartHeight;
+                return { x, y, label: item.xLabel, val: item.value };
+            });
+
+            // 画线
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            ctx.lineTo(points[1].x, points[1].y);
+            ctx.strokeStyle = '#00a8ff';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // 画点和文字
+            points.forEach(p => {
+                // 外圈
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+                ctx.fillStyle = '#fff';
+                ctx.fill();
+                ctx.strokeStyle = '#00a8ff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // 内核
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#003366';
+                ctx.fill();
+
+                // 底部年份
+                ctx.fillStyle = '#333';
+                ctx.font = 'bold 14px "Microsoft YaHei"';
+                ctx.textAlign = 'center';
+                ctx.fillText(p.label, p.x, height - padding + 20);
+                
+                // 顶部数值
+                ctx.fillStyle = '#003366';
+                ctx.font = 'bold 18px Arial';
+                ctx.fillText(p.val, p.x, p.y - 20);
+            });
+        }
+        
+        // 窗口缩放时重绘图表
+        window.addEventListener('resize', () => {
+            drawBarChart();
+            drawLineChart();
+        });
+    </script>
+</body>
+</html>
