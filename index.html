@@ -531,25 +531,42 @@
             position: relative;
             overflow: hidden;
         }
-        .report-img-placeholder {
-            width: 280px;
-            height: 100px;
+        .report-typography {
+            max-width: 500px;
             margin: 0 auto 30px;
-            background: #e63946;
-            color: white;
-            font-size: 48px;
-            font-weight: 900;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            letter-spacing: 8px;
-            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4);
-            border: 2px solid rgba(255,255,255,0.2);
+            flex-direction: column;
+            gap: 5px;
+            user-select: none;
         }
-        .report-box h2 {
-            font-size: 32px;
-            margin-bottom: 15px;
+        .j-line {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-weight: 900;
+            color: #ffffff;
+        }
+        .j-line span {
+            display: inline-block;
+            text-align: center;
+        }
+        .j-line-1 { font-size: 32px; text-shadow: 2px 2px 10px rgba(0,0,0,0.6); }
+        .j-line-2 { 
+            font-size: 160px; 
+            line-height: 1; 
+            text-shadow: 4px 8px 20px rgba(0,0,0,0.5);
+            font-family: 'Arial Black', Impact, sans-serif;
+            margin: 0;
+        }
+        .j-line-3 { font-size: 22px; letter-spacing: -0.5px; text-shadow: 1px 1px 5px rgba(0,0,0,0.6); }
+        .j-line-4 { font-size: 28px; text-shadow: 2px 2px 10px rgba(0,0,0,0.6); }
+
+        @media screen and (max-width: 768px) {
+            .report-typography { max-width: 90%; gap: 5px; }
+            .j-line-1 { font-size: 18px; }
+            .j-line-2 { font-size: 80px; margin: 0; }
+            .j-line-3 { font-size: 12px; }
+            .j-line-4 { font-size: 16px; }
         }
         .report-box p {
             font-size: 18px;
@@ -717,13 +734,13 @@
                 <li><a href="#hero">首页</a></li>
                 <li><a href="#definition">海外利益</a></li>
                 <li><a href="#distribution">分布情况</a></li>
+                <li><a href="#data">数据趋势</a></li>
                 <li><a href="#daily-life">息息相关</a></li>
                 <li><a href="#risks">风险分析</a></li>
-                <li><a href="#measures">安全措施</a></li>
                 <li><a href="#cases">案例分析</a></li>
+                <li><a href="#measures">安全措施</a></li>
                 <li><a href="#cold-facts">安全冷知识</a></li>
-                <li><a href="#data">数据趋势</a></li>
-                <li><a href="#report">举报方式</a></li>
+                <li><a href="#library">资料库</a></li>
             </ul>
         </div>
     </header>
@@ -795,10 +812,47 @@
         </div>
     </section>
 
-    <!-- 4.5 息息相关：你身边的海外利益 -->
+    <!-- 5. 数据与趋势分析 -->
+    <section id="data" class="fade-in">
+        <h2 class="section-title">数据看安全：规模庞大与高度依赖</h2>
+        <div class="charts-container">
+            <div class="chart-box">
+                <h3 style="color: var(--primary-blue); font-size: 20px; margin-bottom: 5px;">战略矿产资源进口依存度（2024年）</h3>
+                <p style="font-size: 14px; color: var(--text-light);">我国多种关键矿产对海外市场高度依赖</p>
+                <canvas id="barChart" width="400" height="300"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3 style="color: var(--primary-blue); font-size: 20px; margin-bottom: 5px;">对外直接投资存量增长趋势</h3>
+                <p style="font-size: 14px; color: var(--text-light);">单位：万亿美元 (2004 vs 2022存量)</p>
+                <canvas id="lineChart" width="400" height="300"></canvas>
+            </div>
+        </div>
+        <div style="margin-top: 30px; overflow-x: auto; background: var(--white); padding: 20px; border-radius: 16px; box-shadow: var(--shadow);">
+            <h3 style="color: var(--primary-blue); margin-bottom: 20px; text-align: center;">其他关键数据概览</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>数据指标</th>
+                        <th>参考年份</th>
+                        <th>数值</th>
+                        <th>事实说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>中国公民出境旅游人次</td><td>2024年</td><td>1.46亿人次</td><td>大规模海外公民的领事保护任务艰巨</td></tr>
+                    <tr><td>境外中资企业数量</td><td>2024年</td><td>约5.2万家</td><td>分布于全球 190 个国家和地区</td></tr>
+                    <tr><td>对外直接投资存量 (Total Stock)</td><td>2024年</td><td>约3.14万亿美元</td><td>我国位列全球对外直接投资存量前三</td></tr>
+                    <tr><td>境外中资机构中外员工总数</td><td>2024年</td><td>约502万人</td><td>其中外籍员工约330万人</td></tr>
+                    <tr><td>大豆进口依存度</td><td>2024年</td><td>83.57%</td><td>农产品海外供应链安全关乎国计民生</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 6. 息息相关：你身边的海外利益 -->
     <section id="daily-life" class="fade-in">
         <h2 class="section-title">息息相关：你身边的海外利益</h2>
-        <p style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 18px;">我们的日常生活，其实无时无刻不在依赖着国家海外利益的安全保障。试着将鼠标悬停在下方物品上：</p>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 18px;">我们的日常生活，其实无时无刻不在依赖着国家海外利益的安全保障。</p>
         <div class="daily-grid">
             <div class="daily-item">
                 <div class="daily-front">
@@ -836,19 +890,18 @@
         </div>
     </section>
 
-    <!-- 5. 面临的主要安全风险 -->
+    <!-- 7. 面临的主要安全风险 -->
     <section id="risks" class="fade-in">
         <h2 class="section-title">面临的主要安全威胁与挑战</h2>
         <div class="risk-container">
-            <p style="font-size: 18px; color: var(--text-light);">拖动滑块查看我国海外利益面临的五大核心风险：</p>
+            <p style="font-size: 18px; color: var(--text-light);">拖动滑块查看我国海外利益面临的四大核心风险：</p>
             <div class="slider-wrapper">
-                <input type="range" id="riskSlider" min="1" max="5" value="1" step="1">
+                <input type="range" id="riskSlider" min="1" max="4" value="1" step="1">
                 <div class="slider-labels">
                     <span>风险 1</span>
                     <span>风险 2</span>
                     <span>风险 3</span>
                     <span>风险 4</span>
-                    <span>风险 5</span>
                 </div>
             </div>
             <div class="risk-display" id="riskDisplay">
@@ -858,7 +911,54 @@
         </div>
     </section>
 
-    <!-- 6. 安全保障措施 -->
+    <!-- 8 典型案例分析 -->
+    <section id="cases" class="fade-in">
+        <h2 class="section-title">实战演练：典型案例分析</h2>
+        <p style="text-align: center; margin-bottom: 50px; color: var(--text-light);">点击卡片查看详情</p>
+        <div class="timeline">
+            <!-- 案例 1 -->
+            <div class="timeline-item left">
+                <div class="timeline-content" onclick="toggleDetails(this)">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jiangkai_II_(Type_054A)_Class_Frigate.JPG" alt="亚丁湾护航资料图" class="timeline-img" referrerpolicy="no-referrer">
+                    <div class="timeline-text">
+                        <h3>2008年起 - 亚丁湾护航</h3>
+                        <p>中国海军参与亚丁湾多国联合反海盗行动，保卫海上战略通道。</p>
+                        <div class="timeline-details">
+                            自2008年至2020年，解放军派遣35批次护航编队前往北印度洋至亚丁湾水域进行护航，共护送中外船舶6000余艘次，解救、接护遇险船舶70余艘，有力保卫了海上运输通道安全。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 案例 2 -->
+            <div class="timeline-item right">
+                <div class="timeline-content" onclick="toggleDetails(this)">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/People%27s_Liberation_Army_(Navy)_frigate_PLA(N)_Yueyang_(FF_575)_steams_in_formation_with_42_other_ships_and_submarines_during_Rim_of_the_Pacific_(RIMPAC)_Exercise_2014.jpg" alt="利比亚撤侨相关保障行动资料图" class="timeline-img" referrerpolicy="no-referrer">
+                    <div class="timeline-text">
+                        <h3>2011年 - 利比亚撤侨</h3>
+                        <p>利比亚爆发内战，中国政府迅速组织海空联动大规模撤侨。</p>
+                        <div class="timeline-details">
+                            内战爆发后，我国政府当即派遣空军运输机和海军舰队前往利比亚，并在第一时间租借民用舰船及民航飞机协助，成功撤离3.5万余名中国公民，展现了强大的快速反应能力。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 案例 3 -->
+            <div class="timeline-item left">
+                <div class="timeline-content" onclick="toggleDetails(this)">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chinese%20People%27s%20Liberation%20Army-Navy%20Jiangkai-class%20frigate%20Linyi%20(FFG%20547).jpg" alt="也门撤侨临沂舰资料图" class="timeline-img" referrerpolicy="no-referrer">
+                    <div class="timeline-text">
+                        <h3>2015年 - 也门撤侨</h3>
+                        <p>也门安全局势严重恶化，中国海军直接靠泊交战区撤侨。</p>
+                        <div class="timeline-details">
+                            中国海军护航编队赴也门亚丁湾海域，首次直接靠泊交战区域港口，成功撤离621名中国公民和279名外国公民，彰显了大国担当与保护海外公民的决心。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. 安全保障措施 -->
     <section id="measures" class="fade-in">
         <h2 class="section-title">维护海外利益安全的途径与方法</h2>
         <div class="accordion">
@@ -905,54 +1005,7 @@
         </div>
     </section>
 
-    <!-- 7. 典型案例分析 -->
-    <section id="cases" class="fade-in">
-        <h2 class="section-title">实战演练：典型案例分析</h2>
-        <p style="text-align: center; margin-bottom: 50px; color: var(--text-light);">点击卡片查看国家行动详情</p>
-        <div class="timeline">
-            <!-- 案例 1 -->
-            <div class="timeline-item left">
-                <div class="timeline-content" onclick="toggleDetails(this)">
-                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jiangkai_II_(Type_054A)_Class_Frigate.JPG" alt="亚丁湾护航资料图" class="timeline-img" referrerpolicy="no-referrer">
-                    <div class="timeline-text">
-                        <h3>2008年起 - 亚丁湾护航</h3>
-                        <p>中国海军参与亚丁湾多国联合反海盗行动，保卫海上战略通道。</p>
-                        <div class="timeline-details">
-                            自2008年至2020年，解放军派遣35批次护航编队前往北印度洋至亚丁湾水域进行护航，共护送中外船舶6000余艘次，解救、接护遇险船舶70余艘，有力保卫了海上运输通道安全。
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- 案例 2 -->
-            <div class="timeline-item right">
-                <div class="timeline-content" onclick="toggleDetails(this)">
-                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/People%27s_Liberation_Army_(Navy)_frigate_PLA(N)_Yueyang_(FF_575)_steams_in_formation_with_42_other_ships_and_submarines_during_Rim_of_the_Pacific_(RIMPAC)_Exercise_2014.jpg" alt="利比亚撤侨相关保障行动资料图" class="timeline-img" referrerpolicy="no-referrer">
-                    <div class="timeline-text">
-                        <h3>2011年 - 利比亚撤侨</h3>
-                        <p>利比亚爆发内战，中国政府迅速组织海空联动大规模撤侨。</p>
-                        <div class="timeline-details">
-                            内战爆发后，我国政府当即派遣空军运输机和海军舰队前往利比亚，并在第一时间租借民用舰船及民航飞机协助，成功撤离3.5万余名中国公民，展现了强大的快速反应能力。
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- 案例 3 -->
-            <div class="timeline-item left">
-                <div class="timeline-content" onclick="toggleDetails(this)">
-                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chinese%20People%27s%20Liberation%20Army-Navy%20Jiangkai-class%20frigate%20Linyi%20(FFG%20547).jpg" alt="也门撤侨临沂舰资料图" class="timeline-img" referrerpolicy="no-referrer">
-                    <div class="timeline-text">
-                        <h3>2015年 - 也门撤侨</h3>
-                        <p>也门安全局势严重恶化，中国海军直接靠泊交战区撤侨。</p>
-                        <div class="timeline-details">
-                            中国海军护航编队赴也门亚丁湾海域，首次直接靠泊交战区域港口，成功撤离621名中国公民和279名外国公民，彰显了大国担当与保护海外公民的决心。
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7.5 安全冷知识 -->
+    <!-- 10. 安全冷知识 -->
     <section id="cold-facts" class="fade-in">
         <h2 class="section-title">安全冷知识：那些常被忽略的真相</h2>
         <p style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 18px;">悬停翻转卡片，消除认知盲区</p>
@@ -996,60 +1049,102 @@
         </div>
     </section>
 
-    <!-- 8. 数据与趋势分析 -->
-    <section id="data" class="fade-in">
-        <h2 class="section-title">数据看安全：规模庞大与高度依赖</h2>
-        <div class="charts-container">
-            <div class="chart-box">
-                <h3 style="color: var(--primary-blue); font-size: 20px; margin-bottom: 5px;">战略矿产资源进口依存度 (2022年估算)</h3>
-                <p style="font-size: 14px; color: var(--text-light);">我国多种关键矿产对海外市场高度依赖</p>
-                <canvas id="barChart" width="400" height="300"></canvas>
+<!-- ===================== 可搜索海外安全资料库 ===================== -->
+    <section id="library" class="fade-in">
+        <h2 class="section-title">海外安全资料库（可搜索）</h2>
+        <style>
+        .secure-lib-box{max-width:1000px;margin:20px auto;padding:0 20px;box-sizing:border-box;}
+        .secure-lib-search{width:100%;padding:14px 18px;font-size:16px;border:1px solid #ddd;border-radius:8px;outline:none;background:#fff;margin-bottom:20px;}
+        .secure-lib-search:focus{border-color:#003366;}
+        .secure-lib-item{background:#fff;border:1px solid #eee;border-radius:8px;margin-bottom:12px;overflow:hidden;}
+        .secure-lib-title{padding:16px 20px;background:#f7f8fa;font-weight:bold;cursor:pointer;position:relative;}
+        .secure-lib-title::after{content:"▼";position:absolute;right:20px;font-size:12px;color:#666;}
+        .secure-lib-title.active::after{content:"▲";}
+        .secure-lib-content{padding:0 20px;max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+        .secure-lib-content.show{padding:20px;max-height:2000px;}
+        .secure-lib-line{margin-bottom:10px;line-height:1.7;}
+        .secure-lib-line strong{color:#003366;}
+        .secure-highlight{background:#fff3cd;padding:2px 4px;border-radius:3px;}
+        </style>
+
+        <div class="secure-lib-box">
+          <input class="secure-lib-search" id="secureSearch" placeholder="输入关键词搜索：12308、领事保护、风险、法律、应急">
+
+          <div class="secure-lib-item">
+            <div class="secure-lib-title">一、基础概念</div>
+            <div class="secure-lib-content">
+              <div class="secure-lib-line"><strong>海外安全</strong>：总体国家安全观重要领域，保障境外中国公民、机构、企业人身财产与合法权益。</div>
+              <div class="secure-lib-line"><strong>海外利益安全</strong>：人员安全、资产安全、能源通道安全、投资安全、网络数据安全等。</div>
+              <div class="secure-lib-line"><strong>领事保护</strong>：驻外使领馆依法提供安全提醒、紧急救助、协助撤离、涉外交涉。</div>
             </div>
-            <div class="chart-box">
-                <h3 style="color: var(--primary-blue); font-size: 20px; margin-bottom: 5px;">对外直接投资存量增长趋势</h3>
-                <p style="font-size: 14px; color: var(--text-light);">单位：万亿美元 (2004 vs 2022存量)</p>
-                <canvas id="lineChart" width="400" height="300"></canvas>
+          </div>
+
+          <div class="secure-lib-item">
+            <div class="secure-lib-title">二、法律法规</div>
+            <div class="secure-lib-content">
+              <div class="secure-lib-line"><strong>国家安全法第33条</strong>：国家依法保护海外中国公民、组织和机构安全与正当权益。</div>
+              <div class="secure-lib-line"><strong>领事保护与协助条例</strong>：2023年9月1日实施，明确预警、求助、应急、善后。</div>
+              <div class="secure-lib-line"><strong>反外国不当域外管辖条例</strong>：应对单边制裁、长臂管辖，保护海外资产安全。</div>
+              <div class="secure-lib-line"><strong>境外中资企业安全管理指南</strong>：风险评估、应急预案、安全培训、安保配置。</div>
             </div>
-        </div>
-        <div style="margin-top: 30px; overflow-x: auto; background: var(--white); padding: 20px; border-radius: 16px; box-shadow: var(--shadow);">
-            <h3 style="color: var(--primary-blue); margin-bottom: 20px; text-align: center;">其他关键数据概览 (截至2022年底)</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>数据指标</th>
-                        <th>参考年份</th>
-                        <th>数值</th>
-                        <th>权威说明/来源</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>中国公民出境旅游人次</td><td>2019年 (疫前峰值)</td><td>1.55 亿人次</td><td>大规模海外公民的领事保护任务艰巨</td></tr>
-                    <tr><td>境外中资企业数量</td><td>2022年底</td><td>约 4.6 万家</td><td>分布于全球 190 个国家和地区 (来源：商务部)</td></tr>
-                    <tr><td>对外直接投资存量 (Total Stock)</td><td>2022年底</td><td>2.8 万亿美元</td><td>我国位列全球对外直接投资存量前三 (来源：商务部)</td></tr>
-                    <tr><td>境外中资机构中外员工总数</td><td>2022年底</td><td>近 410 万人</td><td>其中外籍员工近250万人 (来源：商务部)</td></tr>
-                    <tr><td>大豆进口依存度</td><td>近年均值</td><td>&gt; 85%</td><td>农产品海外供应链安全关乎国计民生</td></tr>
-                </tbody>
-            </table>
+          </div>
+
+          <div class="secure-lib-item">
+            <div class="secure-lib-title">三、风险类型</div>
+            <div class="secure-lib-content">
+              <div class="secure-lib-line"><strong>传统安全风险</strong>：战争、武装冲突、军事政变、恐怖袭击、海盗劫持。</div>
+              <div class="secure-lib-line"><strong>非传统安全风险</strong>：抢劫、绑架、诈骗、骚乱、排外、疫情、自然灾害、网络攻击、法律纠纷。</div>
+            </div>
+          </div>
+
+          <div class="secure-lib-item">
+            <div class="secure-lib-title">四、应急渠道</div>
+            <div class="secure-lib-content">
+              <div class="secure-lib-line"><strong>全球领事保护热线</strong>：+86-10-12308（24小时）</div>
+              <div class="secure-lib-line"><strong>备用热线</strong>：+86-10-65612308</div>
+              <div class="secure-lib-line"><strong>中国领事APP</strong>：行前登记、安全提醒、紧急求助。</div>
+              <div class="secure-lib-line"><strong>驻外使领馆</strong>：当地紧急联络电话、地址提前留存。</div>
+            </div>
+          </div>
+
+          <div class="secure-lib-item">
+            <div class="secure-lib-title">五、防护与应急处置</div>
+            <div class="secure-lib-content">
+              <div class="secure-lib-line"><strong>行前准备</strong>：登记行程、查询安全等级、证件复印、购买海外保险。</div>
+              <div class="secure-lib-line"><strong>日常防范</strong>：不炫富、不夜行、远离集会、不随意拍摄敏感场景。</div>
+              <div class="secure-lib-line"><strong>应急处置</strong>：先避险→报警→联系使领馆，不激怒歹徒，不围观骚乱。</div>
+            </div>
+          </div>
         </div>
     </section>
 
-    <!-- 9. 举报方式 -->
+    <!-- 11. 举报方式 -->
     <section id="report" class="fade-in">
         <div class="report-box">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem%20of%20the%20People%27s%20Republic%20of%20China.svg" alt="国家安全举报相关官方标识" style="width: auto; height: 100px; margin-bottom: 20px; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.2));">
-            <h2>国家安全机关受理公民和组织举报电话</h2>
-            <p>如果您发现任何危害国家安全（包括危害我国海外利益安全）的可疑线索，请立即拨打 <strong>12339</strong> 进行举报。</p>
+            <div class="report-typography">
+                <div class="j-line j-line-1">
+                    <span>国</span><span>家</span><span>安</span><span>全</span><span>机</span><span>关</span><span>举</span><span>报</span><span>受</span><span>理</span><span>电</span><span>话</span>
+                </div>
+                <div class="j-line j-line-2">
+                    <span>1</span><span>2</span><span>3</span><span>3</span><span>9</span>
+                </div>
+                <div class="j-line j-line-3">
+                    <span>公</span><span>民</span><span>和</span><span>组</span><span>织</span><span>发</span><span>现</span><span>危</span><span>害</span><span>国</span><span>家</span><span>安</span><span>全</span><span>的</span><span>行</span><span>为</span>
+                </div>
+                <div class="j-line j-line-4">
+                    <span>应</span><span>及</span><span>时</span><span>向</span><span>国</span><span>家</span><span>安</span><span>全</span><span>机</span><span>关</span><span>进</span><span>行</span><span>举</span><span>报</span>
+                </div>
+            </div>
             <p style="font-size: 15px; margin-top: 25px; opacity: 0.8; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; display: inline-block;">
                 国家安全一切为了人民、一切依靠人民。维护国家安全是每个公民的法定义务。
             </p>
         </div>
     </section>
 
-    <!-- 10. Footer页脚 -->
+    <!-- 12. Footer页脚 -->
     <footer>
-        <p>数据与资料来源：商务部《2022年度中国对外直接投资统计公报》、国家统计局及相关政府公开信息</p>
-        <p>图片来源：新华社公开报道（文字资料）、Wikimedia Commons开放图片（案例配图）</p>
-        <p style="margin-top: 15px; font-size: 12px; opacity: 0.6;">&copy; 2026 中国海外利益安全科普网页. All Rights Reserved.</p>
+        <p>数据来源：商务部、国家统计局及相关政府公开信息</p>
+        <p>参考文件：《中华人民共和国国家安全法》</p>
     </footer>
 
     <!-- ================= JavaScript 交互逻辑 ================= -->
@@ -1145,8 +1240,7 @@
             { title: "⚠️ 1. 地区冲突和外部政局动荡", text: "部分国家国族建构有待完善，国内政治动荡、族群冲突此起彼伏，对我国在相关地区的投资安全、资产安全及驻外机构和人员的生命财产安全带来巨大挑战。" },
             { title: "⚠️ 2. 国际恐怖主义活动多发", text: "“伊斯兰国”、“基地”组织等恐怖势力在部分地区蔓延，针对中国海外机构、人员和基础设施的恐怖威胁日益增加，成为长期挑战。" },
             { title: "⚠️ 3. 重大自然灾害及全球性气候变化", text: "地震、海啸等突发灾害严重威胁海外公民生命财产安全。同时，海平面上升等气候变化对我国在海外建设的港口等基础设施造成长期负面冲击。" },
-            { title: "⚠️ 4. 重大新发突发传染病、动植物疫情", text: "如新冠肺炎疫情、埃博拉疫情等非传统安全挑战，不仅直接威胁海外人员健康，还可能引发所在国社会动荡、政治剧变等“黑天鹅”事件。" },
-            { title: "⚠️ 5. 跨国法律挑战与单边制裁风险", text: "中资企业在“走出去”过程中，面临驻在国法律环境复杂、第三方单边制裁或出口管制政策、数据安全监管以及恶意诉讼等日益严重的法律与合规风险。" }
+            { title: "⚠️ 4. 重大新发突发传染病、动植物疫情", text: "如新冠肺炎疫情、埃博拉疫情等非传统安全挑战，不仅直接威胁海外人员健康，还可能引发所在国社会动荡、政治剧变等“黑天鹅”事件。" }
         ];
 
         const riskSlider = document.getElementById('riskSlider');
@@ -1216,10 +1310,9 @@
             
             // 数据
             const data = [
-                { label: '铁矿石', value: 82, color: '#00a8ff' },
-                { label: '铜精矿', value: 75, color: '#0077cc' },
-                { label: '镍矿', value: 86, color: '#003366' },
-                { label: '大豆', value: 85, color: '#1f5a9d' }
+                { label: '铁矿石', value: 80, color: '#00a8ff' },
+                { label: '铜精矿', value: 80, color: '#0077cc' },
+                { label: '镍矿', value: 90, color: '#003366' }
             ];
             
             ctx.clearRect(0, 0, width, height);
@@ -1275,6 +1368,7 @@
                 
                 startX += barWidth + gap;
             });
+
         }
 
         function drawLineChart() {
@@ -1362,6 +1456,53 @@
         window.addEventListener('resize', () => {
             drawBarChart();
             drawLineChart();
+        });
+
+        // 资料库交互逻辑
+        const titles = document.querySelectorAll('.secure-lib-title');
+        titles.forEach(t => {
+          t.addEventListener('click', () => {
+            t.classList.toggle('active');
+            t.nextElementSibling.classList.toggle('show');
+          });
+        });
+
+        const search = document.getElementById('secureSearch');
+        const contents = document.querySelectorAll('.secure-lib-content');
+        
+        // 预存原始HTML避免破坏DOM结构（避免丢失strong等标签）
+        contents.forEach(c => {
+          c.dataset.original = c.innerHTML;
+        });
+
+        search.addEventListener('input', () => {
+          const kw = search.value.trim();
+          const safeKw = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+          // 只匹配非HTML标签内部的纯文本部分
+          const regex = new RegExp(`(${safeKw})(?![^<]*>)`, 'gi');
+
+          contents.forEach(c => {
+            if (!kw) {
+              c.innerHTML = c.dataset.original;
+              c.classList.remove('show');
+              c.previousElementSibling.classList.remove('active');
+              return;
+            }
+            
+            // 将原始HTML去除标签后再判断是否包含关键词
+            const pureText = c.dataset.original.replace(/<[^>]*>/g, '');
+            if (pureText.includes(kw)) {
+              // 在保持DOM结构的基础上进行高亮替换
+              c.innerHTML = c.dataset.original.replace(regex, '<span class="secure-highlight">$1</span>');
+              c.classList.add('show');
+              c.previousElementSibling.classList.add('active');
+            } else {
+              // 不包含搜索词时清除高亮并收起
+              c.innerHTML = c.dataset.original;
+              c.classList.remove('show');
+              c.previousElementSibling.classList.remove('active');
+            }
+          });
         });
     </script>
 </body>
